@@ -23,14 +23,18 @@ import Library.utils as utils
 
 interface.Init_Interface()
 
+room = False # bool for checking when the room is completed.
 
 #MAIN
 try:
     while True :
         line = Esp.Read()
-        error , is_room , is_line, dist = utils.Reader(line)
+        error , is_room , is_line, dist , end = utils.Reader(line)
+        if end =="1" and room:
+            break # LA ZONA ROSSA è STATA RAGGIUNTA' 
         if(is_room):
             print("implement ROOM")
+            room = True
         if(dist <20):
             print("implementa aggiramento ostacolo")
         else:

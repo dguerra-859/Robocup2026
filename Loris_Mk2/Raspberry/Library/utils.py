@@ -19,7 +19,10 @@ def Reader(line): # function for reading and colleting all the data from the esp
         distance = int(data[3])
     except:
         print("CANNOT CONVERTE THIS DISTANCE")
-    
-    return error,is_room,is_line ,distance
+    try:
+        end_section = int(data[4])
+    except:
+        print("CANNOT CONVERTE THIS DATA")
+    return error,is_room,is_line ,distance , end_section
 
      

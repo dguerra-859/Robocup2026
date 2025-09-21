@@ -1,6 +1,6 @@
 import serial
 import time
-#forse bisogna metterlo dentro una funzione di inizializzazione
+#forse bisogna metterlo dentro una funzione di inizializzazione o una classe
 ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)
 ser.reset_input_buffer()
 

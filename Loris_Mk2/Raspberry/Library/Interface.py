@@ -1,7 +1,5 @@
 import RPi.GPIO as GPIO
-
-
-
+import time
 #motor
 pwmR = 32
 pwmL = 33

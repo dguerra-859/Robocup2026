@@ -15,15 +15,20 @@
 #Inserire Modello per riconoscimento palline all'interno del programma
 #Aggiungere le priorità di salvataggio delle palline
 #Inserire funzione per trovare l'area rossa e verde
-
-
+import torch
+from  Library.train_model import BallClassifier
 import Library.Interface as interface
 import Library.Communiction as Esp
 import Library.utils as utils
+from Library.utils import analyze_balls_grid
 
 interface.Init_Interface()
 
 room = False # bool for checking when the room is completed.
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = BallClassifier().to(device)
+model.load_state_dict(torch.load("Library/models/ball_classifier.pth", map_location=device))
+
 
 #MAIN
 try:
@@ -34,6 +39,9 @@ try:
             break # LA ZONA ROSSA è STATA RAGGIUNTA' 
         if(is_room):
             print("implement ROOM")
+
+            result = analyze_balls_grid("immagine_test.png", model, device)
+            #ottieni una matrice 7x7x3 con le probabilità per ogni settore!
             room = True
         if(dist <20):
             print("implementa aggiramento ostacolo")

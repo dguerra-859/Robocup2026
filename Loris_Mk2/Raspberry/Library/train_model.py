@@ -54,7 +54,7 @@ transform = transforms.Compose([
     transforms.Resize((64, 64)),
     transforms.ToTensor()
 ])
-
+# qui vanno i percorsi corretti dellla labels.csv e sectors_folder
 dataset = BallSectorDataset('labels.csv', 'sectors_folder', transform=transform)
 loader = DataLoader(dataset, batch_size=32, shuffle=True)
 

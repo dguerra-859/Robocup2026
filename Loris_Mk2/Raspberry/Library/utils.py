@@ -10,7 +10,7 @@ def Reader(line): # function for reading and colleting all the data from the esp
         error = int(data[0])
     except:
         print("CANNOT CONVERTE THIS CORRECTION")
-     
+    
     try:
         is_room = int(data[1])
     except:

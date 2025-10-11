@@ -11,26 +11,27 @@ sL = GPIO.PWM(pwmL,500)
 sR = GPIO.PWM(pwmR,500)
 
 def Init_Interface():#function to initialize every component of the GPIO
-    try:
-        #GPIO Mode (BOARD / BCM)
-        GPIO.cleanup()
-        GPIO.setmode(GPIO.BOARD)
-        #set GPIO direction (IN / OUT)
-        GPIO.setup(pwmR,GPIO.OUT)
-        GPIO.setup(pwmL,GPIO.OUT)
-        GPIO.setup(Ra,GPIO.OUT)
-        GPIO.setup(Rb,GPIO.OUT)
-        GPIO.setup(La,GPIO.OUT)
-        GPIO.setup(Lb,GPIO.OUT)
-       
-        sL.start(1)
-        
-        sR.start(1)
-        sL.ChangeDutyCycle(100) #da 0.0 a 100.0  
-        sR.ChangeDutyCycle(100)
-        print("SETUP INTERFACCE INPUT OUTPUT COMPLETED")
-    except():
-        print("ERROR WITH THE SETUP OF INTERFACE INPUTOUTPUT")
+     try:
+          #GPIO Mode (BOARD / BCM)
+          GPIO.cleanup()
+          GPIO.setmode(GPIO.BOARD)
+          
+          #set GPIO direction (IN / OUT)
+          GPIO.setup(pwmR,GPIO.OUT)
+          GPIO.setup(pwmL,GPIO.OUT)
+          GPIO.setup(Ra,GPIO.OUT)
+          GPIO.setup(Rb,GPIO.OUT)
+          GPIO.setup(La,GPIO.OUT)
+          GPIO.setup(Lb,GPIO.OUT)
+
+          sL.start(1)
+          sR.start(1)
+          sL.ChangeDutyCycle(100) #da 0.0 a 100.0  
+          sR.ChangeDutyCycle(100)
+          print("SETUP INTERFACCE INPUT OUTPUT COMPLETED")
+
+     except:
+          print("ERROR WITH THE SETUP OF INTERFACE INPUTOUTPUT")
 
 
 def Error_fixation(error):#function to fix the error with the range of dutycycle
@@ -49,15 +50,15 @@ def Error_fixation(error):#function to fix the error with the range of dutycycle
      return err_L , err_R
 
 def Fwd(error):#Foward with an error
-        GPIO.output(Lb, True)
-        GPIO.output(La, False)
-        GPIO.output(Rb, True)
-        GPIO.output(Ra, False)
-        errorL,errorR = Error_fixation(error)
-        fixed_error = (error*1000)/255
-        fixed_error = fixed_error/10
-        sL.ChangeDutyCycle(100-errorL)
-        sR.ChangeDutyCycle(100-errorR)
+     GPIO.output(Lb, True)
+     GPIO.output(La, False)
+     GPIO.output(Rb, True)
+     GPIO.output(Ra, False)
+     errorL,errorR = Error_fixation(error)
+     fixed_error = (error*1000)/255
+     fixed_error = fixed_error/10
+     sL.ChangeDutyCycle(100-errorL)
+     sR.ChangeDutyCycle(100-errorR)
 
 
 def Stop():#actually stop the robot

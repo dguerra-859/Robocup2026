@@ -1,5 +1,6 @@
 import RPi.GPIO as GPIO
 import time
+import Library.utils as utils
 #motor
 
 class Interface:
@@ -35,31 +36,21 @@ class Interface:
                     print("ERROR WITH THE SETUP OF INTERFACE INPUTOUTPUT")
 
 
-          def Error_fixation(error):#function to fix the error with the range of dutycycle
-               err_L = 0
-               err_R = 0
-
-               fixed = error*1000
-               fixed = fixed/255
-               fixed = fixed/10
-               
-               if fixed >50:
-                    err_L =  50 - fixed
-               if fixed <50:
-                    err_R =   fixed
-               
-               return err_L , err_R
+          
 
           def Fwd(self ,error):#Foward with an error
                GPIO.output(self.Lb, True)
                GPIO.output(self.La, False)
                GPIO.output(self.Rb, True)
                GPIO.output(self.Ra, False)
-               errorL,errorR = self.Error_fixation(error)
-               fixed_error = (error*1000)/255
-               fixed_error = fixed_error/10
+               
+               errorL , errorR = utils.Error_fixation(error)
+               
                self.sL.ChangeDutyCycle(100-errorL)
+               print("SL PWM :",100-errorL)
                self.sR.ChangeDutyCycle(100-errorR)
+               print("SR PWM :",100-errorR )
+               print("pipotamo riuscito")
 
 
           def Stop(self):#actually stop the robot

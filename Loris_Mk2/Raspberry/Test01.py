@@ -16,12 +16,12 @@
 #Inserire funzione per trovare l'area rossa e verde
 
 import Library.Interface as interface
-import Library.Communiction as Esp
+import Library.Communiction as Communiction
 import Library.utils as utils
 #from Library.utils import analyze_balls_grid
 
 Interface = interface.Interface()
-
+esp32 = Communiction.Esp()
 room = False # bool for checking when the room is completed.
 
 def Pipotamus():
@@ -31,10 +31,13 @@ def Pipotamus():
 try:
     Pipotamus()
     while True :
-        line = Esp.Read()
+        line = esp32.Read()
         error , is_room , is_line, dist , end = utils.Reader(line)
-        if end =="1" and room:
-            break # LA ZONA ROSSA è STATA RAGGIUNTA' 
+        
+        if end == 1 and room:
+            print("ZONA ROSSA RAGGIUNTA") 
+            break # LA ZONA ROSSA è STATA RAGGIUNTA'
+            
         if(is_room):
             print("implement ROOM")
             room = True
@@ -51,6 +54,5 @@ try:
 finally:
     print("END OF INFINITE CYCLE")
     Interface.Close()
-    print("SEI UN COGLIONE E' SBAGLIATO")
-    print("By Favarel")
+    print("SEI UN COGLIONE E' SBAGLIATO -By Favarel")
     

@@ -27,5 +27,20 @@ def Reader(line): # function for reading and colleting all the data from the esp
         print("CANNOT CONVERTE THIS DATA")
     return error,is_room,is_line ,distance , end_section
 
-
+def Error_fixation(error_fix):#function to fix the error with the range of dutycycle
+               err_L = 0#PORTARE QUESTO PEZZO SU ESP POICHÈ SU PYTHON GIRA TROPPO LENTO !!! 
+               err_R = 0
+               #fixed = error_fix*1000
+               #fixed = fixed/255
+               #fixed = fixed/10
+               fixed = error_fix#PROVA FINO A COMPLETAMENTO
+               if fixed >50:
+                    err_L =   fixed -50
+               if fixed <50:
+                    err_R =   fixed +50
+               if fixed == 0:
+                    err_R = 100
+               if fixed == 100:
+                    err_L = 100 
+               return err_L , err_R
 

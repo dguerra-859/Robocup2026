@@ -3,28 +3,30 @@
 import numpy as np
 
 def Reader(line): # function for reading and colleting all the data from the esp32
-    data =  line.split(" ")
+    line = line.replace('<','')
+    line = line.replace('>','')
+    data =  line.split(",")
     try:
         error = int(data[0])
     except:
-        print("CANNOT CONVERTE THIS CORRECTION")
+        print("CANNOT CONVERTE THIS CORRECTION" + data[0])
         error = 50
     try:
         is_room = int(data[1])
     except:
-        print("CANNOT CONVERTE THIS DATA")
+        print("CANNOT CONVERTE THIS DATA"+ data[1])
     try:
         is_line = int(data[2])
     except:
-        print("CANNOT CONVERTE THIS DATA")
+        print("CANNOT CONVERTE THIS DISTANCE" + data[2])
     try:
         distance = int(data[3])
     except:
-        print("CANNOT CONVERTE THIS DISTANCE")
+        print("CANNOT CONVERTE THIS DISTANCE" + data[3])
     try:
         end_section = int(data[4])
     except:
-        print("CANNOT CONVERTE THIS DATA")
+        print("CANNOT CONVERTE THIS DATA" + data[4])
     return error,is_room,is_line ,distance , end_section
 
 def Error_fixation(error_fix):#function to fix the error with the range of dutycycle

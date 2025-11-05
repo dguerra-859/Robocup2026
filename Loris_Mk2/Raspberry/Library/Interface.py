@@ -16,7 +16,7 @@ class Interface:
                     #GPIO Mode (BOARD / BCM)
                     GPIO.cleanup()
                     GPIO.setmode(GPIO.BOARD)
-                    
+                    print("pipotamo comincia l'interfaccia!")
                     #set GPIO direction (IN / OUT)
                     GPIO.setup(self.pwmR,GPIO.OUT)
                     GPIO.setup(self.pwmL,GPIO.OUT)
@@ -24,13 +24,16 @@ class Interface:
                     GPIO.setup(self.Rb,GPIO.OUT)
                     GPIO.setup(self.La,GPIO.OUT)
                     GPIO.setup(self.Lb,GPIO.OUT)
+                    print("pipotamo comincia il pwm!")
                     self.sL = GPIO.PWM(self.pwmL,500)
                     self.sR = GPIO.PWM(self.pwmR,500)
+                    print("pipotamo lavora per startare i pwm!")
                     self.sL.start(1)
                     self.sR.start(1)
-                    self.sL.ChangeDutyCycle(100) #da 0.0 a 100.0  
+                    print("pipotamo cambia il duty cycle dei pwm!")
+                    self.sL.ChangeDutyCycle(100) #da 0.0 a 100.0                     
                     self.sR.ChangeDutyCycle(100)
-                    self.print("SETUP INTERFACCE INPUT OUTPUT COMPLETED")
+                    print("SETUP INTERFACCE INPUT OUTPUT COMPLETED")
 
                except:
                     print("ERROR WITH THE SETUP OF INTERFACE INPUTOUTPUT")

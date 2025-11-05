@@ -25,7 +25,7 @@ class Esp:#PROBLEMA GROSSO COL LA PERDITA DI DATI DALLA COMUNICAZIONE !! TROVARE
             time.sleep(0.1)
             line = self.ser.read_until(b'>').decode().strip('<>')
         except:
-            line = "<20,0,1,40,0>" # VALORE DI DEFAULT NEL CASO NON VI SIA COMUNICAZIONE
+            line = "<50,0,1,40,0>" # VALORE DI DEFAULT NEL CASO NON VI SIA COMUNICAZIONE
             print("CANNOT READ DATA FROM ESP32!!")
         print(line)
     

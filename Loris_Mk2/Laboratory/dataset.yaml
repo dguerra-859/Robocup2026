@@ -1,0 +1,7 @@
+path: /home/pi/Desktop/Nuovo/Robocup2026/dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+names: ['silver_ball', 'black_ball', 'green_rectangle', 'red_rectangle']

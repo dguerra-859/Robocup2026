@@ -3,9 +3,11 @@
 import numpy as np
 
 def Reader(line): # function for reading and colleting all the data from the esp32
+    print("RAW DATA FROM ESP32: ", line)
     line = line.replace('<','')
     line = line.replace('>','')
     data =  line.split(",")
+    
     try:
         error = float(data[0])
     except:
@@ -15,18 +17,22 @@ def Reader(line): # function for reading and colleting all the data from the esp
         is_room = int(data[1])
     except:
         print("CANNOT CONVERTE THIS DATA")
+        is_room = 0
     try:
         is_line = int(data[2])
     except:
         print("CANNOT CONVERTE THIS DISTANCE")
+        is_line = 0
     try:
         distance = int(data[3])
     except:
         print("CANNOT CONVERTE THIS DISTANCE")
+        distance = 100
     try:
         end_section = int(data[4])
     except:
         print("CANNOT CONVERTE THIS DATA" )
+        end_section = 0
     return error,is_room,is_line ,distance , end_section
 
 def Error_fixation(error_fix):#function to fix the error with the range of dutycycle

@@ -41,6 +41,11 @@ try:
     while True :
         line = esp32.Read()
         print("DATA FROM ESP32: ",line)
+        error = 50
+        is_room = 0
+        is_line = 0
+        dist = 100
+        end = 0
         error , is_room , is_line, dist , end = utils.Reader(line)
         
         if end == 1 and room:

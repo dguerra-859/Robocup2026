@@ -43,12 +43,12 @@ def Error_fixation(error_fix):#function to fix the error with the range of dutyc
                #fixed = fixed/10
                fixed = error_fix#PROVA FINO A COMPLETAMENTO
                if fixed >50:
-                    err_L =   fixed -50
+                    err_R =   fixed -50
                if fixed <50:
-                    err_R =   fixed +50
+                    err_L =   fixed +50
                if fixed == 0:
-                    err_R = 100
+                    err_L = 100
                if fixed == 100:
-                    err_L = 100 
+                    err_R = 100 
                return err_L , err_R
 

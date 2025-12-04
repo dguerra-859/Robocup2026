@@ -12,7 +12,7 @@ picam2.start()
 os.makedirs("dataset/images/train", exist_ok=True)
 
 print("Premi 's' per salvare, 'q' per uscire")
-count = 80
+count = 107
 
 while True:
     frame = picam2.capture_array()
